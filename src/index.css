@@ -43,3 +43,45 @@ body {
   margin: 0 auto;
   padding: 1.5rem;
 }
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.book-card h2 {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+}
+
+.book-card p {
+  margin: 0;
+  color: #57606a;
+  font-size: 0.9rem;
+}
+
+.cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 0.25rem;
+  background: #e5ded3;
+}
+
+.cover-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #57606a;
+  font-size: 0.85rem;
+  text-align: center;
+}
