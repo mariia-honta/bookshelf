@@ -5,3 +5,13 @@ export type BookSummary = {
   firstPublishYear: number | null
   coverId: number | null
 }
+
+export type BookDetails = {
+  key: string
+  title: string
+  description: string | null
+  subjects: string[]
+  authors: string[]
+  coverId: number | null
+  firstPublishDate: string | null
+}

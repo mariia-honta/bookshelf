@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { getJson } from './http'
-import type { BookSummary } from '../types'
+import type { BookSummary, BookDetails } from '../types'
 
 const BASE_URL = 'https://openlibrary.org'
 const COVERS_URL = 'https://covers.openlibrary.org'
@@ -45,6 +45,67 @@ export async function searchBooks(
     signal,
   )
   return data.docs.map(toBookSummary)
+}
+
+const WorkSchema = z.object({
+  title: z.string(),
+  description: z
+    .union([z.string(), z.object({ value: z.string() })])
+    .optional(),
+  subjects: z.array(z.string()).optional(),
+  covers: z.array(z.number()).optional(),
+  first_publish_date: z.string().optional(),
+  authors: z
+    .array(z.object({ author: z.object({ key: z.string() }) }))
+    .optional(),
+})
+
+const AuthorSchema = z.object({
+  name: z.string(),
+})
+
+type Work = z.infer<typeof WorkSchema>
+
+function getDescription(description: Work['description']): string | null {
+  if (description === undefined) {
+    return null
+  }
+  return typeof description === 'string' ? description : description.value
+}
+
+async function getAuthorName(authorKey: string, signal?: AbortSignal) {
+  const author = await getJson(
+    `${BASE_URL}${authorKey}.json`,
+    AuthorSchema,
+    signal,
+  )
+  return author.name
+}
+
+export async function getBook(
+  key: string,
+  signal?: AbortSignal,
+): Promise<BookDetails> {
+  const work = await getJson(
+    `${BASE_URL}/works/${key}.json`,
+    WorkSchema,
+    signal,
+  )
+  const authorKeys = (work.authors ?? []).map((item) => item.author.key)
+  const authors = await Promise.all(
+    authorKeys.map((authorKey) => getAuthorName(authorKey, signal)),
+  )
+  const coverId = work.covers?.find((id) => id > 0) ?? null
+
+  return {
+    key,
+    title: work.title,
+    description: getDescription(work.description),
+    subjects: (work.subjects ?? []).slice(0, 10),
+    authors,
+    coverId,
+    firstPublishDate: work.first_publish_date ?? null,
+  }
 }
 
 export function coverUrl(coverId: number, size: 'S' | 'M' | 'L' = 'M') {
