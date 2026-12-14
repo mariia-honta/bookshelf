@@ -15,3 +15,12 @@ export type BookDetails = {
   coverId: number | null
   firstPublishDate: string | null
 }
+
+export type Review = {
+  id: string
+  workKey: string
+  name: string
+  rating: number
+  text: string
+  createdAt: string
+}
