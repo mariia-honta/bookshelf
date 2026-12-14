@@ -8,7 +8,7 @@ const ReviewSchema = z.object({
   id: z.string(),
   workKey: z.string(),
   name: z.string(),
-  rating: z.number(),
+  rating: z.number().int().min(1).max(5),
   text: z.string(),
   createdAt: z.string(),
 })

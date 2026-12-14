@@ -161,3 +161,38 @@ form[role='search'] input {
     grid-template-columns: 1fr;
   }
 }
+
+.book-reviews {
+  margin-top: 2.5rem;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.review {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e5ded3;
+  border-radius: 0.5rem;
+}
+
+.review p {
+  margin: 0;
+}
+
+.review-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem !important;
+  color: #57606a;
+}
+
+.review-header strong {
+  color: #1f2328;
+}
