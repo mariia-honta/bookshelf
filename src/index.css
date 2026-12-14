@@ -110,3 +110,54 @@ form[role='search'] input {
 .empty {
   color: #57606a;
 }
+
+.back {
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.75rem;
+  font: inherit;
+  background: none;
+  border: 1px solid #c9bfb0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.book-info {
+  display: grid;
+  grid-template-columns: minmax(160px, 260px) 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.book-info h1 {
+  margin-top: 0;
+}
+
+.book-authors {
+  font-size: 1.1rem;
+  color: #57606a;
+}
+
+.book-description {
+  white-space: pre-line;
+}
+
+.subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.subjects li {
+  padding: 0.15rem 0.6rem;
+  font-size: 0.85rem;
+  background: #ece5d8;
+  border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+  .book-info {
+    grid-template-columns: 1fr;
+  }
+}
