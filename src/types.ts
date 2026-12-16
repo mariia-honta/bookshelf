@@ -24,3 +24,19 @@ export type Review = {
   text: string
   createdAt: string
 }
+
+export type ShelfStatus = 'want' | 'reading' | 'read'
+
+export type ShelfItem = {
+  id: string
+  workKey: string
+  title: string
+  authorName: string
+  coverId: number | null
+  status: ShelfStatus
+  rating: number | null
+  addedAt: string
+  finishedAt: string | null
+}
+
+export type NewShelfItem = Omit<ShelfItem, 'id'>

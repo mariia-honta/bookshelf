@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { getJson, HttpError, sendJson } from './http'
-import type { Review } from '../types'
+import type { Review, NewShelfItem, ShelfItem } from '../types'
 import type { ReviewFormValues } from '../schemas/reviewForm'
 
 const BASE_URL = import.meta.env.VITE_MOCKAPI_URL
@@ -42,5 +42,43 @@ export function addReview(
     'POST',
     { ...values, workKey, createdAt: new Date().toISOString() },
     ReviewSchema,
+  )
+}
+
+const ShelfItemSchema = z.object({
+  id: z.string(),
+  workKey: z.string(),
+  title: z.string(),
+  authorName: z.string(),
+  coverId: z.number().nullable(),
+  status: z.enum(['want', 'reading', 'read']),
+  rating: z.number().int().min(1).max(5).nullable(),
+  addedAt: z.string(),
+  finishedAt: z.string().nullable(),
+})
+
+export function getShelf(signal?: AbortSignal): Promise<ShelfItem[]> {
+  return getJson(`${BASE_URL}/shelfItems`, z.array(ShelfItemSchema), signal)
+}
+
+export function addToShelf(item: NewShelfItem): Promise<ShelfItem> {
+  return sendJson(`${BASE_URL}/shelfItems`, 'POST', item, ShelfItemSchema)
+}
+
+export function updateShelfItem(item: ShelfItem): Promise<ShelfItem> {
+  return sendJson(
+    `${BASE_URL}/shelfItems/${item.id}`,
+    'PUT',
+    item,
+    ShelfItemSchema,
+  )
+}
+
+export function removeFromShelf(id: string): Promise<ShelfItem> {
+  return sendJson(
+    `${BASE_URL}/shelfItems/${id}`,
+    'DELETE',
+    undefined,
+    ShelfItemSchema,
   )
 }
