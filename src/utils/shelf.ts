@@ -1,6 +1,22 @@
-import type { ShelfItem, ShelfStatus } from '../types'
+import type { NewShelfItem, ShelfStatus } from '../types'
 
-export function withStatus(item: ShelfItem, status: ShelfStatus): ShelfItem {
+export const SHELF_STATUSES: ShelfStatus[] = ['want', 'reading', 'read']
+
+export function statusLabel(status: ShelfStatus): string {
+  switch (status) {
+    case 'want':
+      return 'Хочу прочитати'
+    case 'reading':
+      return 'Читаю'
+    case 'read':
+      return 'Прочитано'
+  }
+}
+
+export function withStatus<T extends NewShelfItem>(
+  item: T,
+  status: ShelfStatus,
+): T {
   if (status === 'read') {
     return {
       ...item,
@@ -8,5 +24,5 @@ export function withStatus(item: ShelfItem, status: ShelfStatus): ShelfItem {
       finishedAt: item.finishedAt ?? new Date().toISOString(),
     }
   }
-  return { ...item, status, finishedAt: null }
+  return { ...item, status, finishedAt: null, rating: null }
 }

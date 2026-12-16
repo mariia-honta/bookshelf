@@ -5,6 +5,7 @@ import { HttpError } from '../api/http'
 import { BookInfo } from '../components/BookInfo'
 import { ErrorMessage, Loading } from '../components/QueryStatus'
 import { BookReviews } from '../components/BookReviews'
+import { ShelfControls } from '../components/ShelfControls'
 
 export function BookPage() {
   const { key = '' } = useParams()
@@ -33,6 +34,7 @@ export function BookPage() {
       ) : (
         <>
           <BookInfo book={book.data} />
+          <ShelfControls book={book.data} />
           <BookReviews workKey={key} />
         </>
       )}
