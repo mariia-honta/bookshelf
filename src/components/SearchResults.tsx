@@ -1,0 +1,35 @@
+import { useQuery } from '@tanstack/react-query'
+import { useDebouncedValue } from '../hooks/useDebouncedValue'
+import { searchBooksQuery } from '../queries/books'
+import { BookGrid } from './BookGrid'
+import { EmptyMessage, ErrorMessage, Loading } from './QueryStatus'
+
+type SearchResultsProps = {
+  query: string
+}
+
+export function SearchResults({ query }: SearchResultsProps) {
+  const debouncedQuery = useDebouncedValue(query.trim())
+  const books = useQuery(searchBooksQuery(debouncedQuery))
+
+  if (debouncedQuery.length < 2) {
+    return (
+      <EmptyMessage text="Введіть щонайменше 2 символи, щоб почати пошук." />
+    )
+  }
+  if (books.isPending) {
+    return <Loading text="Шукаємо книжки…" />
+  }
+  if (books.isError) {
+    return (
+      <ErrorMessage
+        text="Не вдалося знайти книжки."
+        onRetry={() => books.refetch()}
+      />
+    )
+  }
+  if (books.data.length === 0) {
+    return <EmptyMessage text="Нічого не знайдено. Спробуйте інший запит." />
+  }
+  return <BookGrid books={books.data} />
+}
