@@ -291,3 +291,59 @@ form[role='search'] input {
   opacity: 0.6;
   cursor: wait;
 }
+
+.status-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-switcher button {
+  padding: 0.4rem 1rem;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #c9bfb0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.status-switcher button[aria-pressed='true'] {
+  color: #fff;
+  background: #6b4f2a;
+  border-color: #6b4f2a;
+}
+
+.shelf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e5ded3;
+  border-radius: 0.5rem;
+}
+
+.shelf-item h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.shelf-item p {
+  margin: 0.25rem 0 0;
+  color: #57606a;
+}
+
+.shelf-item .shelf-controls {
+  margin-top: 0.75rem;
+  padding: 0;
+  border: none;
+}
