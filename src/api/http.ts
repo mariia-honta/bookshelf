@@ -21,3 +21,21 @@ export async function getJson<T>(
   const data: unknown = await response.json()
   return schema.parse(data)
 }
+
+export async function sendJson<T>(
+  url: string,
+  method: 'POST' | 'PUT' | 'DELETE',
+  body: unknown,
+  schema: z.ZodType<T>,
+): Promise<T> {
+  const response = await fetch(url, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  if (!response.ok) {
+    throw new HttpError(response.status)
+  }
+  const data: unknown = await response.json()
+  return schema.parse(data)
+}

@@ -1,6 +1,7 @@
 import { z } from 'zod'
-import { getJson, HttpError } from './http'
+import { getJson, HttpError, sendJson } from './http'
 import type { Review } from '../types'
+import type { ReviewFormValues } from '../schemas/reviewForm'
 
 const BASE_URL = import.meta.env.VITE_MOCKAPI_URL
 
@@ -30,4 +31,16 @@ export async function getReviews(
     }
     throw error
   }
+}
+
+export function addReview(
+  workKey: string,
+  values: ReviewFormValues,
+): Promise<Review> {
+  return sendJson(
+    `${BASE_URL}/reviews`,
+    'POST',
+    { ...values, workKey, createdAt: new Date().toISOString() },
+    ReviewSchema,
+  )
 }
