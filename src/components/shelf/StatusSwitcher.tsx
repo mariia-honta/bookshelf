@@ -1,5 +1,5 @@
-import { SHELF_STATUSES, statusLabel } from '../utils/shelf'
-import type { ShelfStatus } from '../types'
+import { SHELF_STATUSES, statusLabel } from '../../utils/shelf'
+import type { ShelfStatus } from '../../types'
 
 type StatusSwitcherProps = {
   value: ShelfStatus

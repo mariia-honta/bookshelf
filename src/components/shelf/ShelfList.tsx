@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
-import { BookCover } from './BookCover'
+import { BookCover } from '../books/BookCover'
 import { ShelfItemControls } from './ShelfItemControls'
-import type { ShelfItem } from '../types'
+import type { ShelfItem } from '../../types'
 
 type ShelfListProps = {
   items: ShelfItem[]

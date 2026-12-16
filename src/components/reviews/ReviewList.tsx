@@ -1,4 +1,4 @@
-import type { Review } from '../types'
+import type { Review } from '../../types'
 
 type ReviewListProps = {
   reviews: Review[]

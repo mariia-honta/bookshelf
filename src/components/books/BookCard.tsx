@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { BookCover } from './BookCover'
-import type { BookSummary } from '../types'
+import type { BookSummary } from '../../types'
 
 type BookCardProps = {
   book: BookSummary

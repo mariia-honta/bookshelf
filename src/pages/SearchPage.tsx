@@ -1,6 +1,6 @@
 import { useSearchQuery } from '../hooks/useSearchQuery'
-import { SearchForm } from '../components/SearchForm'
-import { SearchResults } from '../components/SearchResults'
+import { SearchForm } from '../components/search/SearchForm'
+import { SearchResults } from '../components/search/SearchResults'
 
 export function SearchPage() {
   const [query, setQuery] = useSearchQuery()

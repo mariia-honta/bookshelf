@@ -1,9 +1,12 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ReviewFormSchema, type ReviewFormValues } from '../schemas/reviewForm'
-import { useAddReview } from '../queries/reviews'
-import { fieldAria } from '../utils/fieldAria'
-import { FormField } from './FormField'
+import {
+  ReviewFormSchema,
+  type ReviewFormValues,
+} from '../../schemas/reviewForm'
+import { useAddReview } from '../../queries/reviews'
+import { fieldAria } from '../../utils/fieldAria'
+import { FormField } from '../ui/FormField'
 
 type ReviewFormProps = {
   workKey: string

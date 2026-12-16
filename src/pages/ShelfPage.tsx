@@ -3,9 +3,13 @@ import { useQuery } from '@tanstack/react-query'
 import { shelfQuery } from '../queries/shelf'
 import { statusLabel } from '../utils/shelf'
 import type { ShelfStatus } from '../types'
-import { StatusSwitcher } from '../components/StatusSwitcher'
-import { ShelfList } from '../components/ShelfList'
-import { EmptyMessage, ErrorMessage, Loading } from '../components/QueryStatus'
+import { StatusSwitcher } from '../components/shelf/StatusSwitcher'
+import { ShelfList } from '../components/shelf/ShelfList'
+import {
+  EmptyMessage,
+  ErrorMessage,
+  Loading,
+} from '../components/ui/QueryStatus'
 
 export function ShelfPage() {
   const [status, setStatus] = useState<ShelfStatus>('want')

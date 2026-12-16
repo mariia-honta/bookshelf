@@ -1,7 +1,7 @@
-import { useShelfItem } from '../queries/shelf'
-import type { BookDetails } from '../types'
+import { useShelfItem } from '../../queries/shelf'
+import type { BookDetails } from '../../types'
 import { AddToShelfButtons } from './AddToShelfButtons'
-import { ErrorMessage, Loading } from './QueryStatus'
+import { ErrorMessage, Loading } from '../ui/QueryStatus'
 import { ShelfItemControls } from './ShelfItemControls'
 
 type ShelfControlsProps = {

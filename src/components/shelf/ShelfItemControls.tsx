@@ -1,7 +1,7 @@
-import { useRemoveFromShelf, useUpdateShelfItem } from '../queries/shelf'
-import { SHELF_STATUSES, statusLabel, withStatus } from '../utils/shelf'
-import type { ShelfItem } from '../types'
-import { SaveStatus } from './SaveStatus'
+import { useRemoveFromShelf, useUpdateShelfItem } from '../../queries/shelf'
+import { SHELF_STATUSES, statusLabel, withStatus } from '../../utils/shelf'
+import type { ShelfItem } from '../../types'
+import { SaveStatus } from '../ui/SaveStatus'
 
 type ShelfItemControlsProps = {
   item: ShelfItem

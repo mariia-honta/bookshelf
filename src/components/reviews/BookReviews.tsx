@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
-import { reviewsQuery } from '../queries/reviews'
+import { reviewsQuery } from '../../queries/reviews'
 import { ReviewList } from './ReviewList'
-import { EmptyMessage, ErrorMessage, Loading } from './QueryStatus'
+import { EmptyMessage, ErrorMessage, Loading } from '../ui/QueryStatus'
 import { ReviewForm } from './ReviewForm'
 
 type BookReviewsProps = {

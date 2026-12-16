@@ -1,4 +1,4 @@
-import { coverUrl } from '../api/openLibrary'
+import { coverUrl } from '../../api/openLibrary'
 
 type BookCoverProps = {
   coverId: number | null

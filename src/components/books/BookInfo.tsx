@@ -1,5 +1,5 @@
 import { BookCover } from './BookCover'
-import type { BookDetails } from '../types'
+import type { BookDetails } from '../../types'
 
 type BookInfoProps = {
   book: BookDetails

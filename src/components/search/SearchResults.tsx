@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { useDebouncedValue } from '../hooks/useDebouncedValue'
-import { searchBooksQuery } from '../queries/books'
-import { BookGrid } from './BookGrid'
-import { EmptyMessage, ErrorMessage, Loading } from './QueryStatus'
+import { useDebouncedValue } from '../../hooks/useDebouncedValue'
+import { searchBooksQuery } from '../../queries/books'
+import { BookGrid } from '../books/BookGrid'
+import { EmptyMessage, ErrorMessage, Loading } from '../ui/QueryStatus'
 
 type SearchResultsProps = {
   query: string

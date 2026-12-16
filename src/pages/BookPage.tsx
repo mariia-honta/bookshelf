@@ -2,10 +2,10 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { bookQuery } from '../queries/books'
 import { HttpError } from '../api/http'
-import { BookInfo } from '../components/BookInfo'
-import { ErrorMessage, Loading } from '../components/QueryStatus'
-import { BookReviews } from '../components/BookReviews'
-import { ShelfControls } from '../components/ShelfControls'
+import { BookInfo } from '../components/books/BookInfo'
+import { ErrorMessage, Loading } from '../components/ui/QueryStatus'
+import { BookReviews } from '../components/reviews/BookReviews'
+import { ShelfControls } from '../components/shelf/ShelfControls'
 
 export function BookPage() {
   const { key = '' } = useParams()

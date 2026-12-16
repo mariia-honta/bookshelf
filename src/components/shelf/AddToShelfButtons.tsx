@@ -1,7 +1,7 @@
-import { useAddToShelf } from '../queries/shelf'
-import { SHELF_STATUSES, statusLabel, withStatus } from '../utils/shelf'
-import type { BookDetails, ShelfStatus } from '../types'
-import { SaveStatus } from './SaveStatus'
+import { useAddToShelf } from '../../queries/shelf'
+import { SHELF_STATUSES, statusLabel, withStatus } from '../../utils/shelf'
+import type { BookDetails, ShelfStatus } from '../../types'
+import { SaveStatus } from '../ui/SaveStatus'
 
 type AddToShelfButtonsProps = {
   book: BookDetails

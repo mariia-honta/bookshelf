@@ -1,5 +1,5 @@
 import { BookCard } from './BookCard'
-import type { BookSummary } from '../types'
+import type { BookSummary } from '../../types'
 
 type BookGridProps = {
   books: BookSummary[]
