@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { reviewsQuery } from '../queries/reviews'
 import { ReviewList } from './ReviewList'
 import { EmptyMessage, ErrorMessage, Loading } from './QueryStatus'
+import { ReviewForm } from './ReviewForm'
 
 type BookReviewsProps = {
   workKey: string
@@ -25,6 +26,7 @@ export function BookReviews({ workKey }: BookReviewsProps) {
       ) : (
         <ReviewList reviews={reviews.data} />
       )}
+      <ReviewForm workKey={workKey} />
     </section>
   )
 }
