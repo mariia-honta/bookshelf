@@ -1,7 +1,11 @@
 import { Link, NavLink, Outlet } from 'react-router'
+import { useUser } from '../../auth/session'
 import { GoalProgress } from '../goal/GoalProgress'
+import { UserMenu } from '../auth/UserMenu'
 
 export function Layout() {
+  const user = useUser()
+
   return (
     <>
       <header className="header">
@@ -14,7 +18,8 @@ export function Layout() {
           </NavLink>
           <NavLink to="/shelf">Моя полиця</NavLink>
         </nav>
-        <GoalProgress />
+        {user && <GoalProgress />}
+        <UserMenu />
       </header>
       <main className="main">
         <Outlet />
