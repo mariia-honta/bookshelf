@@ -6,10 +6,13 @@ import { BookInfo } from '../components/books/BookInfo'
 import { ErrorMessage, Loading } from '../components/ui/QueryStatus'
 import { BookReviews } from '../components/reviews/BookReviews'
 import { ShelfControls } from '../components/shelf/ShelfControls'
+import { SignInToAdd } from '../components/shelf/SignInToAdd'
+import { useUser } from '../auth/session'
 
 export function BookPage() {
   const { key = '' } = useParams()
   const navigate = useNavigate()
+  const user = useUser()
   const book = useQuery(bookQuery(key))
 
   return (
@@ -34,7 +37,7 @@ export function BookPage() {
       ) : (
         <>
           <BookInfo book={book.data} />
-          <ShelfControls book={book.data} />
+          {user ? <ShelfControls book={book.data} /> : <SignInToAdd />}
           <BookReviews workKey={key} />
         </>
       )}
