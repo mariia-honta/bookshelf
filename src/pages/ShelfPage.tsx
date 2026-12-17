@@ -11,6 +11,7 @@ import {
   Loading,
 } from '../components/ui/QueryStatus'
 import { GoalProgress } from '../components/goal/GoalProgress'
+import { GoalForm } from '../components/goal/GoalForm'
 
 export function ShelfPage() {
   const [status, setStatus] = useState<ShelfStatus>('want')
@@ -39,6 +40,7 @@ export function ShelfPage() {
     <section>
       <h1>Моя полиця</h1>
       <GoalProgress />
+      <GoalForm />
       <StatusSwitcher value={status} counts={counts} onChange={setStatus} />
       {items.length === 0 ? (
         <EmptyMessage
