@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest'
+import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { http, HttpResponse } from 'msw'
+import { server } from '../../test/server'
+import { renderWithProviders } from '../../test/render'
+import { shelfItems } from '../../test/shelfItems'
+import { GoalForm } from './GoalForm'
+import { GoalProgress } from './GoalProgress'
+
+const SHELF_URL = `${import.meta.env.VITE_MOCKAPI_URL}/shelfItems`
+
+describe('GoalForm', () => {
+  it('зберігає нову ціль у Jotai й localStorage, і прогрес оновлюється', async () => {
+    const user = userEvent.setup()
+    const year = new Date().getFullYear()
+    server.use(http.get(SHELF_URL, () => HttpResponse.json(shelfItems)))
+    renderWithProviders(
+      <>
+        <GoalProgress />
+        <GoalForm />
+      </>,
+    )
+
+    expect(
+      await screen.findByText(`Ціль на ${year}: 1 з 12`),
+    ).toBeInTheDocument()
+
+    const input = screen.getByLabelText(
+      'Скільки книжок хочу прочитати цього року',
+    )
+    await user.clear(input)
+    await user.type(input, '20')
+    await user.click(screen.getByRole('button', { name: 'Зберегти ціль' }))
+
+    expect(
+      await screen.findByText(`Ціль на ${year}: 1 з 20`),
+    ).toBeInTheDocument()
+    expect(localStorage.getItem('readingGoal')).toBe('20')
+  })
+})
