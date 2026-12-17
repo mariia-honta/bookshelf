@@ -1,13 +1,12 @@
-import { useAtom } from 'jotai'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { readingGoalAtom } from '../../atoms/goal'
+import { useReadingGoal } from '../../hooks/useReadingGoal'
 import { GoalFormSchema, type GoalFormValues } from '../../schemas/goalForm'
 import { fieldAria } from '../../utils/fieldAria'
 import { FormField } from '../ui/FormField'
 
 export function GoalForm() {
-  const [goal, setGoal] = useAtom(readingGoalAtom)
+  const [goal, setGoal] = useReadingGoal()
   const {
     register,
     handleSubmit,
