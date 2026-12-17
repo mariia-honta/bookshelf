@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router'
+import { GoalProgress } from '../goal/GoalProgress'
 
 export function Layout() {
   return (
@@ -13,6 +14,7 @@ export function Layout() {
           </NavLink>
           <NavLink to="/shelf">Моя полиця</NavLink>
         </nav>
+        <GoalProgress />
       </header>
       <main className="main">
         <Outlet />

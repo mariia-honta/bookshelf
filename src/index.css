@@ -347,3 +347,14 @@ form[role='search'] input {
   padding: 0;
   border: none;
 }
+
+.goal-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.goal-progress progress {
+  width: 6rem;
+}

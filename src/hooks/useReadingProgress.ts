@@ -5,11 +5,12 @@ import { shelfQuery } from '../queries/shelf'
 import { countReadInYear } from '../utils/progress'
 
 export function useReadingProgress() {
+  const year = new Date().getFullYear()
   const goal = useAtomValue(readingGoalAtom)
   const readThisYear = useQuery({
     ...shelfQuery(),
-    select: (items) => countReadInYear(items, new Date().getFullYear()),
+    select: (items) => countReadInYear(items, year),
   })
 
-  return { goal, read: readThisYear.data }
+  return { year, goal, read: readThisYear.data }
 }

@@ -10,6 +10,7 @@ import {
   ErrorMessage,
   Loading,
 } from '../components/ui/QueryStatus'
+import { GoalProgress } from '../components/goal/GoalProgress'
 
 export function ShelfPage() {
   const [status, setStatus] = useState<ShelfStatus>('want')
@@ -37,6 +38,7 @@ export function ShelfPage() {
   return (
     <section>
       <h1>Моя полиця</h1>
+      <GoalProgress />
       <StatusSwitcher value={status} counts={counts} onChange={setStatus} />
       {items.length === 0 ? (
         <EmptyMessage
