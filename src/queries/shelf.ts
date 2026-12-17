@@ -1,5 +1,6 @@
 import {
   queryOptions,
+  skipToken,
   useMutation,
   useQuery,
   useQueryClient,
@@ -10,17 +11,25 @@ import {
   removeFromShelf,
   updateShelfItem,
 } from '../api/mockApi'
+import { useUser } from '../auth/session'
 
-export function shelfQuery() {
+export function shelfQuery(userId: string | null) {
   return queryOptions({
-    queryKey: ['shelf'],
-    queryFn: ({ signal }) => getShelf(signal),
+    queryKey: ['shelf', userId],
+    queryFn:
+      userId === null ? skipToken : ({ signal }) => getShelf(userId, signal),
   })
 }
 
+export function useShelf() {
+  const userId = useUser()?.login ?? null
+  return useQuery(shelfQuery(userId))
+}
+
 export function useShelfItem(workKey: string) {
+  const userId = useUser()?.login ?? null
   return useQuery({
-    ...shelfQuery(),
+    ...shelfQuery(userId),
     select: (items) => items.find((item) => item.workKey === workKey) ?? null,
   })
 }

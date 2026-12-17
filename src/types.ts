@@ -29,6 +29,7 @@ export type ShelfStatus = 'want' | 'reading' | 'read'
 
 export type ShelfItem = {
   id: string
+  userId: string
   workKey: string
   title: string
   authorName: string

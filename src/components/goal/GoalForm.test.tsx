@@ -7,6 +7,7 @@ import { renderWithProviders } from '../../test/render'
 import { shelfItems } from '../../test/shelfItems'
 import { GoalForm } from './GoalForm'
 import { GoalProgress } from './GoalProgress'
+import { signIn } from '../../auth/session'
 
 const SHELF_URL = `${import.meta.env.VITE_MOCKAPI_URL}/shelfItems`
 
@@ -15,6 +16,7 @@ describe('GoalForm', () => {
     const user = userEvent.setup()
     const year = new Date().getFullYear()
     server.use(http.get(SHELF_URL, () => HttpResponse.json(shelfItems)))
+    await signIn('mariia', 'books2026')
     renderWithProviders(
       <>
         <GoalProgress />

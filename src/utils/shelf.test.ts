@@ -3,6 +3,7 @@ import type { NewShelfItem } from '../types'
 import { statusLabel, withStatus } from './shelf'
 
 const book: NewShelfItem = {
+  userId: 'mariia',
   workKey: 'OL1W',
   title: 'Книжка',
   authorName: 'Автор',

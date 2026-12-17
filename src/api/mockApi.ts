@@ -47,6 +47,7 @@ export function addReview(
 
 const ShelfItemSchema = z.object({
   id: z.string(),
+  userId: z.string(),
   workKey: z.string(),
   title: z.string(),
   authorName: z.string(),
@@ -57,8 +58,23 @@ const ShelfItemSchema = z.object({
   finishedAt: z.string().nullable(),
 })
 
-export function getShelf(signal?: AbortSignal): Promise<ShelfItem[]> {
-  return getJson(`${BASE_URL}/shelfItems`, z.array(ShelfItemSchema), signal)
+export async function getShelf(
+  userId: string,
+  signal?: AbortSignal,
+): Promise<ShelfItem[]> {
+  const params = new URLSearchParams({ userId })
+  try {
+    return await getJson(
+      `${BASE_URL}/shelfItems?${params}`,
+      z.array(ShelfItemSchema),
+      signal,
+    )
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 404) {
+      return []
+    }
+    throw error
+  }
 }
 
 export function addToShelf(item: NewShelfItem): Promise<ShelfItem> {

@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { shelfQuery } from '../queries/shelf'
 import { statusLabel } from '../utils/shelf'
 import type { ShelfStatus } from '../types'
 import { StatusSwitcher } from '../components/shelf/StatusSwitcher'
@@ -12,10 +10,11 @@ import {
 } from '../components/ui/QueryStatus'
 import { GoalProgress } from '../components/goal/GoalProgress'
 import { GoalForm } from '../components/goal/GoalForm'
+import { useShelf } from '../queries/shelf'
 
 export function ShelfPage() {
   const [status, setStatus] = useState<ShelfStatus>('want')
-  const shelf = useQuery(shelfQuery())
+  const shelf = useShelf()
 
   if (shelf.isPending) {
     return <Loading text="Завантажуємо полицю…" />

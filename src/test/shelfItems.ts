@@ -5,6 +5,7 @@ const year = new Date().getFullYear()
 export const shelfItems: ShelfItem[] = [
   {
     id: '1',
+    userId: 'mariia',
     workKey: 'OL1W',
     title: 'Тіні забутих предків',
     authorName: 'Михайло Коцюбинський',
@@ -16,6 +17,7 @@ export const shelfItems: ShelfItem[] = [
   },
   {
     id: '2',
+    userId: 'mariia',
     workKey: 'OL2W',
     title: 'Лісова пісня',
     authorName: 'Леся Українка',
@@ -27,6 +29,7 @@ export const shelfItems: ShelfItem[] = [
   },
   {
     id: '3',
+    userId: 'mariia',
     workKey: 'OL3W',
     title: 'Кайдашева сім’я',
     authorName: 'Іван Нечуй-Левицький',

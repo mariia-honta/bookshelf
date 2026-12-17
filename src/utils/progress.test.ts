@@ -5,6 +5,7 @@ import { countReadInYear } from './progress'
 function makeItem(overrides: Partial<ShelfItem>): ShelfItem {
   return {
     id: '1',
+    userId: 'mariia',
     workKey: 'OL1W',
     title: 'Книжка',
     authorName: 'Автор',

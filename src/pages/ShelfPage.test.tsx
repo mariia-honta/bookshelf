@@ -6,13 +6,21 @@ import { server } from '../test/server'
 import { renderWithProviders } from '../test/render'
 import { shelfItems } from '../test/shelfItems'
 import { ShelfPage } from './ShelfPage'
+import { signIn } from '../auth/session'
 
 const SHELF_URL = `${import.meta.env.VITE_MOCKAPI_URL}/shelfItems`
 
 describe('ShelfPage', () => {
-  it('рахує книжки за статусами й показує лише книжки вибраного статусу', async () => {
+  it('завантажує полицю користувача, рахує книжки за статусами й показує лише вибраний статус', async () => {
     const user = userEvent.setup()
-    server.use(http.get(SHELF_URL, () => HttpResponse.json(shelfItems)))
+    let requestedUser: string | null = null
+    server.use(
+      http.get(SHELF_URL, ({ request }) => {
+        requestedUser = new URL(request.url).searchParams.get('userId')
+        return HttpResponse.json(shelfItems)
+      }),
+    )
+    await signIn('mariia', 'books2026')
     renderWithProviders(<ShelfPage />)
 
     const want = await screen.findByRole('button', {
@@ -23,6 +31,7 @@ describe('ShelfPage', () => {
       screen.getByRole('button', { name: 'Прочитано (1)' }),
     ).toBeInTheDocument()
 
+    expect(requestedUser).toBe('mariia')
     expect(want).toHaveAttribute('aria-pressed', 'true')
     expect(
       screen.getByRole('link', { name: 'Кайдашева сім’я' }),
