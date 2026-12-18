@@ -11,13 +11,24 @@ export function UserMenu() {
   }
 
   if (!user) {
-    return <NavLink to="/login">Увійти</NavLink>
+    return (
+      <NavLink to="/login" className="button button-primary">
+        Увійти
+      </NavLink>
+    )
   }
 
   return (
     <div className="user-menu">
-      <span>{user.name}</span>
-      <button type="button" onClick={handleSignOut}>
+      <span className="avatar" aria-hidden="true">
+        {user.name.charAt(0)}
+      </span>
+      <span className="user-name">{user.name}</span>
+      <button
+        type="button"
+        className="button button-ghost"
+        onClick={handleSignOut}
+      >
         Вийти
       </button>
     </div>

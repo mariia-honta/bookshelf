@@ -1,29 +1,38 @@
 import { Link, NavLink, Outlet } from 'react-router'
-import { useUser } from '../../auth/session'
-import { GoalProgress } from '../goal/GoalProgress'
 import { UserMenu } from '../auth/UserMenu'
+import { BookshelfIcon } from '../ui/BookshelfIcon'
 
 export function Layout() {
-  const user = useUser()
-
   return (
-    <>
+    <div className="app">
       <header className="header">
-        <Link to="/" className="logo">
-          Книжкова полиця
-        </Link>
-        <nav aria-label="Головна навігація">
-          <NavLink to="/" end>
-            Пошук
-          </NavLink>
-          <NavLink to="/shelf">Моя полиця</NavLink>
-        </nav>
-        {user && <GoalProgress />}
-        <UserMenu />
+        <div className="header-inner">
+          <Link to="/" className="logo">
+            <BookshelfIcon />
+            Книжкова полиця
+          </Link>
+          <nav className="nav" aria-label="Головна навігація">
+            <NavLink to="/" end>
+              Пошук
+            </NavLink>
+            <NavLink to="/shelf">Моя полиця</NavLink>
+          </nav>
+          <div className="header-right">
+            <UserMenu />
+          </div>
+        </div>
       </header>
       <main className="main">
         <Outlet />
       </main>
-    </>
+      <footer className="footer">
+        <p>
+          Дані про книжки:{' '}
+          <a href="https://openlibrary.org" target="_blank" rel="noreferrer">
+            Open Library
+          </a>
+        </p>
+      </footer>
+    </div>
   )
 }

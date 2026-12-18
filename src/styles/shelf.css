@@ -1,0 +1,135 @@
+.shelf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) 1.25rem;
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.shelf-controls p {
+  margin: 0;
+}
+
+.shelf-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.shelf-controls button,
+.shelf-controls select {
+  padding: 0.35rem var(--space-3);
+  font: inherit;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.shelf-controls button:disabled,
+.shelf-controls select:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.status-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.status-switcher button {
+  padding: 0.4rem var(--space-4);
+  font: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.status-switcher button[aria-pressed='true'] {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.shelf-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.shelf-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.shelf-item h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.shelf-item p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+.shelf-item .shelf-controls {
+  margin-top: var(--space-3);
+  padding: 0;
+  border: none;
+}
+
+.shelf-login-link {
+  padding: 0.35rem var(--space-3);
+  color: var(--color-on-primary);
+  text-decoration: none;
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.goal-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.goal-progress progress {
+  width: 6rem;
+  accent-color: var(--color-primary);
+}
+
+.goal-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.goal-form input {
+  width: 6rem;
+}
+
+.goal-form button {
+  padding: var(--space-2) 1.25rem;
+  font: inherit;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
