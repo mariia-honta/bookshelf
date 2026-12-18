@@ -4,6 +4,7 @@ import { searchBooksQuery } from '../../queries/books'
 import { BookGrid } from '../books/BookGrid'
 import { BookGridSkeleton } from '../books/BookGridSkeleton'
 import { EmptyMessage, ErrorMessage } from '../ui/QueryStatus'
+import { RecommendedBooks } from './RecommendedBooks'
 
 type SearchResultsProps = {
   query: string
@@ -15,7 +16,12 @@ export function SearchResults({ query }: SearchResultsProps) {
 
   if (debouncedQuery.length < 2) {
     return (
-      <EmptyMessage text="Введіть щонайменше 2 символи, щоб почати пошук." />
+      <>
+        {debouncedQuery.length === 1 && (
+          <EmptyMessage text="Введіть щонайменше 2 символи, щоб почати пошук." />
+        )}
+        <RecommendedBooks />
+      </>
     )
   }
   if (books.isPending) {

@@ -58,3 +58,12 @@
   outline: none;
   box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
+
+.recommended > h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xl);
+}
+
+.recommended .chips {
+  margin-bottom: var(--space-5);
+}
