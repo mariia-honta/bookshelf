@@ -1,73 +1,146 @@
-# React + TypeScript + Vite
+# Книжкова полиця
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Застосунок для відстеження прочитаного: шукаєте книжку в каталозі Open Library, додаєте її на свою полицю («Хочу прочитати», «Читаю», «Прочитано»), ставите оцінку, пишете відгук і стежите за ціллю на рік.
 
-Currently, two official plugins are available:
+**Демо:** https://bookshelf-five-blush.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Рівень:** A (100)
 
-## React Compiler
+Тестовий вхід: `mariia` / `books2026` або `reader` / `books2026`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Можливості
 
-## Expanding the ESLint configuration
+- **Пошук книжок** за назвою або автором (Open Library) із затримкою введення (debounce), запитом в адресі (`?q=…`) і кнопкою «Показати ще».
+- **Рекомендовані добірки** за темами, поки в полі пошуку менше 2 символів.
+- **Сторінка книжки** `/books/:key`: обкладинка, автори, опис, теми, статус на полиці, відгуки.
+- **Відгуки:** список і форма з валідацією (React Hook Form + Zod), оцінка зірочками.
+- **Моя полиця:** книжки за статусами, зміна статусу, оцінка прочитаних, видалення.
+- **Ціль на рік:** кількість книжок, прогрес «7 з 20» рахується з книжок, прочитаних цього року.
+- **Вхід:** у кожного користувача своя полиця й своя ціль. Сторінка полиці закрита для гостя.
+- **Стани запитів:** завантаження (у сітках книжок — сірі заготовки skeleton, в інших місцях — текст), помилка з кнопкою «Повторити», порожній результат.
+- **Доступність:** семантичні теги, підписи полів, `aria-*`, видимий фокус, контраст за WCAG.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Потік даних
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+`App` підключає `QueryClientProvider` (кеш TanStack Query) і всередині нього `RouterProvider` (маршрути з middleware). `Layout` показує шапку й через `Outlet` потрібну сторінку. Сторінки компонують інтерфейс, отримують потрібні дані через хуки й передають їх дочірнім компонентам пропсами.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Позначення:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- суцільна стрілка — дані йдуть униз: пропси (підписані назвою пропса) і читання з кешу чи сховища;
+- пунктирна стрілка — подія йде вгору: колбек (`onChange`), мутація з інвалідацією кешу;
+- рамка-група — сторінка (маршрут);
+- циліндр — де живуть дані: кеш TanStack Query, `api/` (Open Library, MockAPI), ціль у Jotai (`localStorage`), користувач (`sessionStorage`), пошуковий запит в адресі (`?q=`).
+
+`GoalProgress` бере дані з двох місць через `useReadingProgress`: ціль — з Jotai, кількість прочитаних цього року — з кешу полиці TanStack Query (`select: countReadInYear`).
+
+На схемі не показані компоненти станів: `Loading`, `BookGridSkeleton`, `EmptyMessage`, `ErrorMessage` (його `onRetry` викликає `refetch` батьківського запиту), `SaveStatus`; допоміжний компонент форми `FormField`; декоративні SVG. Вони лише показують те, що отримують пропсами, і не змінюють потік даних.
+
+```mermaid
+flowchart TD
+  App["App"] -->|"client = queryClient"| QCP["QueryClientProvider"]
+  QCP -->|"children"| RP["RouterProvider router + middleware"]
+  RP --> Layout["Layout"]
+  Layout --> UserMenu
+
+  subgraph S["Пошук /"]
+    SearchPage -->|"value, onChange"| SearchForm
+    SearchForm -.->|"onChange → setQuery"| SearchPage
+    SearchPage -->|"query"| SearchResults
+    SearchResults --> RecommendedBooks
+    RecommendedBooks -->|"query"| RecommendedGrid
+    SearchResults -->|"books"| BookGrid
+    RecommendedGrid -->|"books"| BookGrid
+    BookGrid -->|"book"| BookCard
+    BookCard -->|"coverId, title"| BookCover
+    SearchResults -->|"shown, total, hasMore"| LoadMore
+    LoadMore -.->|"onLoadMore → fetchNextPage"| SearchResults
+  end
+
+  subgraph B["Книжка /books/:key"]
+    BookPage -->|"book"| BookInfo
+    BookPage -->|"book (увійшов)"| ShelfControls
+    BookPage -->|"гість"| SignInToAdd
+    BookPage -->|"workKey"| BookReviews
+    ShelfControls -->|"book"| AddToShelfButtons
+    ShelfControls -->|"item"| ShelfItemControls
+    BookReviews -->|"reviews"| ReviewList
+    BookReviews -->|"workKey"| ReviewForm
+    BookInfo -->|"coverId, title"| BookCover2["BookCover"]
+    ReviewList -->|"rating"| Stars
+    ReviewForm -->|"value"| StarRating
+    StarRating -.->|"onChange → поле форми"| ReviewForm
+    ShelfItemControls -->|"value = rating"| StarRating2["StarRating"]
+    StarRating2 -.->|"onChange → mutate"| ShelfItemControls
+  end
+
+  subgraph P["Полиця /shelf"]
+    ShelfPage -->|"value, counts, onChange"| StatusSwitcher
+    StatusSwitcher -.->|"onChange → setStatus"| ShelfPage
+    ShelfPage -->|"items"| ShelfList
+    ShelfList -->|"item"| ShelfItemControls2["ShelfItemControls"]
+    ShelfPage --> GoalProgress
+    ShelfPage --> GoalForm
+    ShelfPage -->|"text (порожньо)"| ShelfEmpty
+    ShelfList -->|"coverId, title"| BookCover3["BookCover"]
+  end
+
+  subgraph L["Вхід /login"]
+    LoginPage --> LoginForm
+  end
+
+  Layout -->|"Outlet"| S & B & P & L
+  Layout -->|"Outlet: *"| NotFoundPage[["NotFoundPage 404"]]
+
+  Cache[("Кеш TanStack Query")]
+  API[("api/: Open Library, MockAPI")]
+  Jotai[("Jotai → localStorage")]
+  Session[("sessionStorage")]
+  URL[("Адреса ?q=")]
+
+  QCP -.-|"надає кеш"| Cache
+  S -->|"useInfiniteQuery / useQuery"| Cache
+  B & P -->|"useQuery"| Cache
+  B & P -.->|"мутації → invalidate"| Cache
+  Cache <-->|"fetch"| API
+  Cache -->|"прочитано: select countReadInYear"| GoalProgress
+  Jotai -->|"goal"| GoalProgress
+  Jotai -->|"goal"| GoalForm
+  GoalForm -.->|"setGoal"| Jotai
+  URL <-->|"useSearchQuery"| S
+  L & UserMenu -->|"signIn / useUser"| Session
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Технології
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Що               | Чим                                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Збирання         | Vite                                                                                                                      |
+| Інтерфейс        | React 19, TypeScript (`strict: true`, без `any`)                                                                          |
+| Маршрути         | React Router (data mode, middleware)                                                                                      |
+| Серверні дані    | TanStack Query (`useQuery`, `useInfiniteQuery`, мутації, інвалідація)                                                     |
+| Клієнтський стан | Jotai (`atomWithStorage`)                                                                                                 |
+| Форми            | React Hook Form + Zod                                                                                                     |
+| Тести            | Vitest, React Testing Library, MSW                                                                                        |
+| Стилі            | CSS з дизайн-токенами (CSS-змінні)                                                                                        |
+| Якість коду      | ESLint, Prettier                                                                                                          |
+| API              | [Open Library](https://openlibrary.org/developers/api) (каталог книжок), [MockAPI](https://mockapi.io) (полиця й відгуки) |
+| Розгортання      | Vercel (`vercel.json` з rewrite для клієнтських маршрутів)                                                                |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Запуск локально
+
+Потрібен Node.js 22.22 або новіший (цього вимагає React Router 8).
+
+```bash
+git clone https://github.com/mariia-honta/bookshelf.git
+cd bookshelf
+npm install
+npm run dev
 ```
+
+Відкрийте адресу, яку покаже Vite (зазвичай http://localhost:5173).
+
+Адреса MockAPI лежить у файлі `.env` у змінній `VITE_MOCKAPI_URL`. Вона не секретна, тож файл є в репозиторії, і нічого налаштовувати не треба.
+
+## Використання ШІ
+
+Під час роботи використовувався ШІ Claude від Anthropic. Він допомагав з поясненнями, написанням і редагуванням коду, а також був консультантом щодо дизайну й перевірки коду. Усе, що він пропонував, було запущено і провірено мною вручну.
