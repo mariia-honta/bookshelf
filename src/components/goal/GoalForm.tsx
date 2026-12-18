@@ -22,11 +22,7 @@ export function GoalForm() {
 
   return (
     <form className="goal-form" onSubmit={handleSubmit(onSubmit)} noValidate>
-      <FormField
-        id="goal"
-        label="Скільки книжок хочу прочитати цього року"
-        error={errors.goal?.message}
-      >
+      <FormField id="goal" label="Книжок на рік" error={errors.goal?.message}>
         <input
           id="goal"
           type="number"
@@ -36,7 +32,9 @@ export function GoalForm() {
           {...fieldAria('goal', errors.goal?.message)}
         />
       </FormField>
-      <button type="submit">Зберегти ціль</button>
+      <button type="submit" className="button button-secondary">
+        Зберегти ціль
+      </button>
     </form>
   )
 }

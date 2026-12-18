@@ -13,11 +13,16 @@ export function StatusSwitcher({
   onChange,
 }: StatusSwitcherProps) {
   return (
-    <div className="status-switcher" role="group" aria-label="Статус книжок">
+    <div
+      className="chips status-switcher"
+      role="group"
+      aria-label="Статус книжок"
+    >
       {SHELF_STATUSES.map((status) => (
         <button
           key={status}
           type="button"
+          className="chip"
           aria-pressed={status === value}
           onClick={() => onChange(status)}
         >

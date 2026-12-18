@@ -36,22 +36,6 @@
   gap: var(--space-2);
 }
 
-.shelf-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) 1.25rem;
-  margin-top: var(--space-5);
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
-.shelf-controls p {
-  margin: 0;
-}
-
 .shelf-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -59,43 +43,36 @@
 }
 
 .status-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
   margin-bottom: var(--space-5);
-}
-
-.status-switcher button {
-  padding: 0.4rem var(--space-4);
-  font: inherit;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-full);
-  cursor: pointer;
-}
-
-.status-switcher button[aria-pressed='true'] {
-  color: var(--color-on-primary);
-  background: var(--color-primary);
-  border-color: var(--color-primary);
 }
 
 .shelf-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .shelf-item {
   display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: var(--space-4);
-  padding: var(--space-4);
+  grid-template-columns: 90px 1fr;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.shelf-item:hover,
+.shelf-item:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
 }
 
 .shelf-item h2 {
@@ -103,47 +80,114 @@
   font-size: var(--text-lg);
 }
 
-.shelf-item p {
+.shelf-item h2 a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.shelf-item h2 a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.shelf-item-info > p {
   margin: var(--space-1) 0 0;
   color: var(--color-text-muted);
 }
 
 .shelf-item .shelf-controls {
-  margin-top: var(--space-3);
-  padding: 0;
-  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.shelf-item .shelf-controls label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.shelf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.shelf-empty p {
+  margin: 0;
+}
+
+.empty-illustration {
+  width: 160px;
+  height: 100px;
+  color: var(--color-primary);
+}
+
+.goal-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
 .goal-progress {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: var(--space-2);
+}
+
+.goal-progress-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.goal-percent {
   font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
 }
 
 .goal-progress progress {
-  width: 6rem;
+  width: 100%;
+  height: 0.75rem;
   accent-color: var(--color-primary);
 }
 
 .goal-form {
   display: flex;
-  align-items: flex-end;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: var(--space-3);
-  margin: var(--space-4) 0 var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.goal-form .field {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .goal-form input {
-  width: 6rem;
+  width: 5rem;
 }
 
-.goal-form button {
-  padding: var(--space-2) 1.25rem;
-  font: inherit;
-  color: var(--color-on-primary);
-  background: var(--color-primary);
-  border: none;
-  border-radius: var(--radius-md);
-  cursor: pointer;
+@media (max-width: 700px) {
+  .shelf-item {
+    grid-template-columns: 64px 1fr;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
 }

@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
+import { signIn } from '../../auth/session'
 import { server } from '../../test/server'
 import { renderWithProviders } from '../../test/render'
 import { shelfItems } from '../../test/shelfItems'
 import { GoalForm } from './GoalForm'
 import { GoalProgress } from './GoalProgress'
-import { signIn } from '../../auth/session'
 
 const SHELF_URL = `${import.meta.env.VITE_MOCKAPI_URL}/shelfItems`
 
@@ -28,9 +28,7 @@ describe('GoalForm', () => {
       await screen.findByText(`Ціль на ${year}: 1 з 12`),
     ).toBeInTheDocument()
 
-    const input = screen.getByLabelText(
-      'Скільки книжок хочу прочитати цього року',
-    )
+    const input = screen.getByLabelText('Книжок на рік')
     await user.clear(input)
     await user.type(input, '20')
     await user.click(screen.getByRole('button', { name: 'Зберегти ціль' }))

@@ -7,11 +7,16 @@ export function GoalProgress() {
     return null
   }
 
+  const percent = Math.min(100, Math.round((read / goal) * 100))
+
   return (
     <div className="goal-progress">
-      <span>
-        Ціль на {year}: {read} з {goal}
-      </span>
+      <div className="goal-progress-text">
+        <span>
+          Ціль на {year}: {read} з {goal}
+        </span>
+        <span className="goal-percent">{percent}%</span>
+      </div>
       <progress value={read} max={goal} aria-label="Прогрес до цілі" />
     </div>
   )
