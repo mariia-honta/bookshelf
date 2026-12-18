@@ -1,8 +1,9 @@
 import { z } from 'zod'
 import { getJson } from './http'
-import type { BookSummary, BookDetails } from '../types'
+import type { BookSummary, BookDetails, BookSearchPage } from '../types'
 
 const BASE_URL = 'https://openlibrary.org'
+export const SEARCH_PAGE_SIZE = 20
 const COVERS_URL = 'https://covers.openlibrary.org'
 
 const SearchDocSchema = z.object({
@@ -32,19 +33,25 @@ function toBookSummary(doc: SearchDoc): BookSummary {
 
 export async function searchBooks(
   query: string,
+  page: number,
   signal?: AbortSignal,
-): Promise<BookSummary[]> {
+): Promise<BookSearchPage> {
   const params = new URLSearchParams({
     q: query,
     fields: 'key,title,author_name,first_publish_year,cover_i',
-    limit: '20',
+    limit: String(SEARCH_PAGE_SIZE),
+    page: String(page),
   })
   const data = await getJson(
     `${BASE_URL}/search.json?${params}`,
     SearchResponseSchema,
     signal,
   )
-  return data.docs.map(toBookSummary)
+  return {
+    books: data.docs.map(toBookSummary),
+    page,
+    total: data.numFound,
+  }
 }
 
 const WorkSchema = z.object({

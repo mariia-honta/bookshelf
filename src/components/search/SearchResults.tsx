@@ -1,10 +1,12 @@
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
-import { searchBooksQuery } from '../../queries/books'
+import { searchBooksInfiniteQuery } from '../../queries/books'
+import { uniqueBooks } from '../../utils/books'
 import { BookGrid } from '../books/BookGrid'
 import { BookGridSkeleton } from '../books/BookGridSkeleton'
 import { EmptyMessage, ErrorMessage } from '../ui/QueryStatus'
 import { RecommendedBooks } from './RecommendedBooks'
+import { LoadMore } from './LoadMore'
 
 type SearchResultsProps = {
   query: string
@@ -12,7 +14,7 @@ type SearchResultsProps = {
 
 export function SearchResults({ query }: SearchResultsProps) {
   const debouncedQuery = useDebouncedValue(query.trim())
-  const books = useQuery(searchBooksQuery(debouncedQuery))
+  const search = useInfiniteQuery(searchBooksInfiniteQuery(debouncedQuery))
 
   if (debouncedQuery.length < 2) {
     return (
@@ -24,19 +26,35 @@ export function SearchResults({ query }: SearchResultsProps) {
       </>
     )
   }
-  if (books.isPending) {
+  if (search.isPending) {
     return <BookGridSkeleton text="Шукаємо книжки…" />
   }
-  if (books.isError) {
+  if (search.isError) {
     return (
       <ErrorMessage
         text="Не вдалося знайти книжки."
-        onRetry={() => books.refetch()}
+        onRetry={() => search.refetch()}
       />
     )
   }
-  if (books.data.length === 0) {
+
+  const books = uniqueBooks(search.data.pages.flatMap((page) => page.books))
+  if (books.length === 0) {
     return <EmptyMessage text="Нічого не знайдено. Спробуйте інший запит." />
   }
-  return <BookGrid books={books.data} />
+
+  const total = search.data.pages[0].total
+  return (
+    <>
+      <BookGrid books={books} />
+      <LoadMore
+        shown={books.length}
+        total={total}
+        hasMore={search.hasNextPage}
+        isLoading={search.isFetchingNextPage}
+        hasError={search.isFetchNextPageError}
+        onLoadMore={() => search.fetchNextPage()}
+      />
+    </>
+  )
 }

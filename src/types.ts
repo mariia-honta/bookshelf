@@ -41,3 +41,9 @@ export type ShelfItem = {
 }
 
 export type NewShelfItem = Omit<ShelfItem, 'id'>
+
+export type BookSearchPage = {
+  books: BookSummary[]
+  page: number
+  total: number
+}
