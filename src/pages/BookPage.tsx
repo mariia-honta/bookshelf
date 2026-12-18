@@ -17,7 +17,11 @@ export function BookPage() {
 
   return (
     <section>
-      <button type="button" className="back" onClick={() => navigate(-1)}>
+      <button
+        type="button"
+        className="button button-ghost back"
+        onClick={() => navigate(-1)}
+      >
         <span aria-hidden="true">&larr;</span> Назад
       </button>
 

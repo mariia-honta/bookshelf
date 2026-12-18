@@ -1,4 +1,4 @@
-import { useForm, Controller } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
   ReviewFormSchema,
@@ -70,11 +70,19 @@ export function ReviewForm({ workKey }: ReviewFormProps) {
         />
       </FormField>
 
-      <button type="submit" disabled={addReview.isPending}>
+      <button
+        type="submit"
+        className="button button-primary"
+        disabled={addReview.isPending}
+      >
         {addReview.isPending ? 'Надсилаємо…' : 'Надіслати'}
       </button>
 
-      {addReview.isSuccess && <p role="status">Дякуємо! Відгук додано.</p>}
+      {addReview.isSuccess && (
+        <p role="status" className="form-success">
+          Дякуємо! Відгук додано.
+        </p>
+      )}
       {addReview.isError && (
         <p role="alert" className="field-error">
           Не вдалося надіслати відгук. Спробуйте ще раз.

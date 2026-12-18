@@ -12,21 +12,31 @@ export function BookReviews({ workKey }: BookReviewsProps) {
   const reviews = useQuery(reviewsQuery(workKey))
 
   return (
-    <section className="book-reviews">
-      <h2>Відгуки</h2>
-      {reviews.isPending ? (
-        <Loading text="Завантажуємо відгуки…" />
-      ) : reviews.isError ? (
-        <ErrorMessage
-          text="Не вдалося завантажити відгуки."
-          onRetry={() => reviews.refetch()}
-        />
-      ) : reviews.data.length === 0 ? (
-        <EmptyMessage text="Відгуків ще немає. Будьте першими!" />
-      ) : (
-        <ReviewList reviews={reviews.data} />
-      )}
-      <ReviewForm workKey={workKey} />
+    <section
+      id="reviews"
+      className="book-reviews"
+      aria-labelledby="reviews-title"
+    >
+      <h2 id="reviews-title">Відгуки</h2>
+      <div className="reviews-layout">
+        <div>
+          {reviews.isPending ? (
+            <Loading text="Завантажуємо відгуки…" />
+          ) : reviews.isError ? (
+            <ErrorMessage
+              text="Не вдалося завантажити відгуки."
+              onRetry={() => reviews.refetch()}
+            />
+          ) : reviews.data.length === 0 ? (
+            <EmptyMessage text="Відгуків ще немає. Будьте першими!" />
+          ) : (
+            <ReviewList reviews={reviews.data} />
+          )}
+        </div>
+        <aside className="reviews-aside">
+          <ReviewForm workKey={workKey} />
+        </aside>
+      </div>
     </section>
   )
 }

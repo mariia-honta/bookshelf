@@ -88,26 +88,33 @@
   border-color: var(--color-danger);
 }
 
-.field-error {
-  margin: 0;
-  color: var(--color-danger);
-  font-size: var(--text-sm);
-}
-
-.review-form button {
-  align-self: flex-start;
-  padding: var(--space-2) 1.25rem;
+.select {
+  padding: var(--space-2) var(--space-3);
   font: inherit;
-  color: var(--color-on-primary);
-  background: var(--color-primary);
-  border: none;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   cursor: pointer;
 }
 
-.review-form button:disabled {
+.select:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+.form-success {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border-radius: var(--radius-md);
+}
+
+.field-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
 }
 
 .chips {

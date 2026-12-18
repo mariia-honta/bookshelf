@@ -1,8 +1,8 @@
+import { useUser } from '../../auth/session'
 import { useAddToShelf } from '../../queries/shelf'
 import { SHELF_STATUSES, statusLabel, withStatus } from '../../utils/shelf'
 import type { BookDetails, ShelfStatus } from '../../types'
 import { SaveStatus } from '../ui/SaveStatus'
-import { useUser } from '../../auth/session'
 
 type AddToShelfButtonsProps = {
   book: BookDetails
@@ -36,12 +36,13 @@ export function AddToShelfButtons({ book }: AddToShelfButtonsProps) {
 
   return (
     <>
-      <p>Додати на полицю:</p>
+      <p>Додайте книжку до розділу:</p>
       <div className="shelf-buttons">
         {SHELF_STATUSES.map((status) => (
           <button
             key={status}
             type="button"
+            className="button button-secondary"
             disabled={addToShelf.isPending}
             onClick={() => handleAdd(status)}
           >

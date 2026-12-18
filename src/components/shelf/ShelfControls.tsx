@@ -24,12 +24,17 @@ export function ShelfControls({ book }: ShelfControlsProps) {
   }
 
   return (
-    <section className="shelf-controls" aria-label="Моя полиця">
-      {shelfItem.data === null ? (
-        <AddToShelfButtons book={book} />
-      ) : (
-        <ShelfItemControls item={shelfItem.data} />
-      )}
+    <section className="shelf-panel" aria-labelledby="shelf-panel-title">
+      <h2 id="shelf-panel-title" className="shelf-panel-title">
+        Моя полиця
+      </h2>
+      <div className="shelf-panel-body">
+        {shelfItem.data === null ? (
+          <AddToShelfButtons book={book} />
+        ) : (
+          <ShelfItemControls item={shelfItem.data} />
+        )}
+      </div>
     </section>
   )
 }

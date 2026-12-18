@@ -25,6 +25,7 @@ export function ShelfItemControls({ item }: ShelfItemControlsProps) {
       <label>
         Статус:{' '}
         <select
+          className="select"
           value={item.status}
           disabled={isSaving}
           onChange={(event) => handleStatusChange(event.target.value)}
@@ -49,6 +50,7 @@ export function ShelfItemControls({ item }: ShelfItemControlsProps) {
 
       <button
         type="button"
+        className="button button-ghost"
         disabled={isSaving}
         onClick={() => removeItem.mutate(item.id)}
       >

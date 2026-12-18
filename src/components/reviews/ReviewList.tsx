@@ -14,13 +14,18 @@ export function ReviewList({ reviews }: ReviewListProps) {
     <ul className="review-list">
       {reviews.map((review) => (
         <li key={review.id} className="review">
-          <p className="review-header">
-            <strong>{review.name}</strong>
+          <div className="review-header">
+            <span className="avatar" aria-hidden="true">
+              {review.name.charAt(0)}
+            </span>
+            <div>
+              <strong>{review.name}</strong>
+              <time dateTime={review.createdAt}>
+                {formatDate(review.createdAt)}
+              </time>
+            </div>
             <Stars rating={review.rating} />
-            <time dateTime={review.createdAt}>
-              {formatDate(review.createdAt)}
-            </time>
-          </p>
+          </div>
           <p>{review.text}</p>
         </li>
       ))}

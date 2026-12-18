@@ -7,8 +7,11 @@ export function SignInToAdd() {
   })
 
   return (
-    <section className="shelf-controls" aria-label="Моя полиця">
-      <Link to={`/login?${params}`} className="shelf-login-link">
+    <section className="shelf-panel" aria-labelledby="shelf-panel-title">
+      <h2 id="shelf-panel-title" className="shelf-panel-title">
+        Моя полиця
+      </h2>
+      <Link to={`/login?${params}`} className="button button-primary">
         Додати на полицю
       </Link>
       <p>Щоб додати книжку на полицю, потрібно увійти.</p>

@@ -1,3 +1,41 @@
+.shelf-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.shelf-panel-title {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.shelf-panel p {
+  margin: 0;
+}
+
+.shelf-panel > .button {
+  align-self: flex-start;
+}
+
+.shelf-panel-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+}
+
+.shelf-panel label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .shelf-controls {
   display: flex;
   flex-wrap: wrap;
@@ -18,22 +56,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-.shelf-controls button,
-.shelf-controls select {
-  padding: 0.35rem var(--space-3);
-  font: inherit;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  cursor: pointer;
-}
-
-.shelf-controls button:disabled,
-.shelf-controls select:disabled {
-  opacity: 0.6;
-  cursor: wait;
 }
 
 .status-switcher {
@@ -90,14 +112,6 @@
   margin-top: var(--space-3);
   padding: 0;
   border: none;
-}
-
-.shelf-login-link {
-  padding: 0.35rem var(--space-3);
-  color: var(--color-on-primary);
-  text-decoration: none;
-  background: var(--color-primary);
-  border-radius: var(--radius-md);
 }
 
 .goal-progress {
