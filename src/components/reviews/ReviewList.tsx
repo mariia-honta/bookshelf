@@ -1,4 +1,5 @@
 import type { Review } from '../../types'
+import { Stars } from '../ui/Stars'
 
 type ReviewListProps = {
   reviews: Review[]
@@ -15,10 +16,7 @@ export function ReviewList({ reviews }: ReviewListProps) {
         <li key={review.id} className="review">
           <p className="review-header">
             <strong>{review.name}</strong>
-            <span aria-label={`Оцінка ${review.rating} з 5`}>
-              {'★'.repeat(review.rating)}
-              {'☆'.repeat(5 - review.rating)}
-            </span>
+            <Stars rating={review.rating} />
             <time dateTime={review.createdAt}>
               {formatDate(review.createdAt)}
             </time>

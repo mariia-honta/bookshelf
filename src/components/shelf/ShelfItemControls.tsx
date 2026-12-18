@@ -2,6 +2,7 @@ import { useRemoveFromShelf, useUpdateShelfItem } from '../../queries/shelf'
 import { SHELF_STATUSES, statusLabel, withStatus } from '../../utils/shelf'
 import type { ShelfItem } from '../../types'
 import { SaveStatus } from '../ui/SaveStatus'
+import { StarRating } from '../ui/StarRating'
 
 type ShelfItemControlsProps = {
   item: ShelfItem
@@ -17,10 +18,6 @@ export function ShelfItemControls({ item }: ShelfItemControlsProps) {
     if (status !== undefined) {
       updateItem.mutate(withStatus(item, status))
     }
-  }
-
-  function handleRatingChange(value: string) {
-    updateItem.mutate({ ...item, rating: value === '' ? null : Number(value) })
   }
 
   return (
@@ -41,21 +38,13 @@ export function ShelfItemControls({ item }: ShelfItemControlsProps) {
       </label>
 
       {item.status === 'read' && (
-        <label>
-          Моя оцінка:{' '}
-          <select
-            value={item.rating ?? ''}
-            disabled={isSaving}
-            onChange={(event) => handleRatingChange(event.target.value)}
-          >
-            <option value="">Без оцінки</option>
-            {[5, 4, 3, 2, 1].map((rating) => (
-              <option key={rating} value={rating}>
-                {rating}
-              </option>
-            ))}
-          </select>
-        </label>
+        <StarRating
+          name={`rating-${item.id}`}
+          label="Моя оцінка"
+          value={item.rating}
+          disabled={isSaving}
+          onChange={(rating) => updateItem.mutate({ ...item, rating })}
+        />
       )}
 
       <button

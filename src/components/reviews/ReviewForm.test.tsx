@@ -57,7 +57,7 @@ describe('ReviewForm', () => {
     renderWithProviders(<ReviewForm workKey="OL1W" />)
 
     await user.type(screen.getByLabelText('Ім’я'), 'Марія')
-    await user.selectOptions(screen.getByLabelText('Оцінка'), '4')
+    await user.click(screen.getByRole('radio', { name: '4 з 5' }))
     await user.type(screen.getByLabelText('Відгук'), 'Дуже цікава книжка!')
     await user.click(screen.getByRole('button', { name: 'Надіслати' }))
 

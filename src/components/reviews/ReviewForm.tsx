@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
   ReviewFormSchema,
@@ -7,6 +7,7 @@ import {
 import { useAddReview } from '../../queries/reviews'
 import { fieldAria } from '../../utils/fieldAria'
 import { FormField } from '../ui/FormField'
+import { StarRating } from '../ui/StarRating'
 
 type ReviewFormProps = {
   workKey: string
@@ -16,6 +17,7 @@ export function ReviewForm({ workKey }: ReviewFormProps) {
   const addReview = useAddReview(workKey)
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors },
@@ -42,23 +44,22 @@ export function ReviewForm({ workKey }: ReviewFormProps) {
         />
       </FormField>
 
-      <FormField
-        id="review-rating"
-        label="Оцінка"
-        error={errors.rating?.message}
-      >
-        <select
-          id="review-rating"
-          {...register('rating', { valueAsNumber: true })}
-          {...fieldAria('review-rating', errors.rating?.message)}
-        >
-          <option value={5}>5 — чудово</option>
-          <option value={4}>4 — добре</option>
-          <option value={3}>3 — нормально</option>
-          <option value={2}>2 — погано</option>
-          <option value={1}>1 — дуже погано</option>
-        </select>
-      </FormField>
+      <Controller
+        name="rating"
+        control={control}
+        render={({ field }) => (
+          <StarRating
+            name={field.name}
+            label="Оцінка"
+            value={field.value}
+            disabled={addReview.isPending}
+            onChange={field.onChange}
+          />
+        )}
+      />
+      {errors.rating !== undefined && (
+        <p className="field-error">{errors.rating.message}</p>
+      )}
 
       <FormField id="review-text" label="Відгук" error={errors.text?.message}>
         <textarea
