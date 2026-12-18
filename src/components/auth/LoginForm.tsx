@@ -58,7 +58,11 @@ export function LoginForm() {
         </p>
       )}
 
-      <button type="submit" disabled={isSubmitting}>
+      <button
+        type="submit"
+        className="button button-primary"
+        disabled={isSubmitting}
+      >
         {isSubmitting ? 'Входимо…' : 'Увійти'}
       </button>
     </form>

@@ -1,26 +1,74 @@
+.centered-page {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-6) 0;
+}
+
+.centered-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-6);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.centered-card h1 {
+  margin: 0;
+}
+
+.centered-card > p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.centered-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-full);
+}
+
+.centered-icon svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
 .login-form {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 360px;
-  padding: 1.25rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  width: 100%;
+  margin-top: var(--space-3);
+  text-align: left;
 }
 
-.login-form button {
-  align-self: flex-start;
-  padding: var(--space-2) 1.25rem;
-  font: inherit;
-  color: var(--color-on-primary);
-  background: var(--color-primary);
-  border: none;
-  border-radius: var(--radius-md);
-  cursor: pointer;
+.login-form .button {
+  width: 100%;
 }
 
-.login-form button:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.auth-hint {
+  font-size: var(--text-sm);
+}
+
+.auth-hint code {
+  padding: 0.1rem 0.35rem;
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+}
+
+.not-found-code {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary) !important;
 }
