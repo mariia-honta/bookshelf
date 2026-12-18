@@ -15,7 +15,11 @@ export function ErrorMessage({ text, onRetry }: ErrorMessageProps) {
   return (
     <div role="alert" className="error">
       <p>{text}</p>
-      <button type="button" onClick={onRetry}>
+      <button
+        type="button"
+        className="button button-secondary"
+        onClick={onRetry}
+      >
         Повторити
       </button>
     </div>

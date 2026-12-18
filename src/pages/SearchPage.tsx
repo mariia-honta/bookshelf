@@ -7,7 +7,10 @@ export function SearchPage() {
 
   return (
     <section>
-      <h1>Пошук книжок</h1>
+      <header className="page-intro">
+        <h1>Пошук книжок</h1>
+        <p>Знайдіть книжку й додайте її на свою полицю.</p>
+      </header>
       <SearchForm value={query} onChange={setQuery} />
       <SearchResults query={query} />
     </section>

@@ -2,7 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { searchBooksQuery } from '../../queries/books'
 import { BookGrid } from '../books/BookGrid'
-import { EmptyMessage, ErrorMessage, Loading } from '../ui/QueryStatus'
+import { BookGridSkeleton } from '../books/BookGridSkeleton'
+import { EmptyMessage, ErrorMessage } from '../ui/QueryStatus'
 
 type SearchResultsProps = {
   query: string
@@ -18,7 +19,7 @@ export function SearchResults({ query }: SearchResultsProps) {
     )
   }
   if (books.isPending) {
-    return <Loading text="Шукаємо книжки…" />
+    return <BookGridSkeleton text="Шукаємо книжки…" />
   }
   if (books.isError) {
     return (

@@ -13,10 +13,12 @@ export function BookCard({ book }: BookCardProps) {
       <h2>
         <Link to={`/books/${book.key}`}>{book.title}</Link>
       </h2>
-      <p>
+      <p className="book-card-authors">
         {book.authors.length > 0 ? book.authors.join(', ') : 'Автор невідомий'}
       </p>
-      {book.firstPublishYear !== null && <p>{book.firstPublishYear}</p>}
+      {book.firstPublishYear !== null && (
+        <span className="badge">{book.firstPublishYear}</span>
+      )}
     </article>
   )
 }
