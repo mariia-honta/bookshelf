@@ -1,5 +1,6 @@
 import { LoginForm } from '../components/auth/LoginForm'
 import { BookshelfIcon } from '../components/ui/BookshelfIcon'
+import { PageTitle } from '../components/ui/PageTitle'
 
 export function LoginPage() {
   return (
@@ -8,6 +9,7 @@ export function LoginPage() {
         <div className="centered-icon">
           <BookshelfIcon />
         </div>
+        <PageTitle title="Вхід" />
         <h1>Вхід</h1>
         <p>Увійдіть, щоб вести свою книжкову полицю.</p>
         <LoginForm />

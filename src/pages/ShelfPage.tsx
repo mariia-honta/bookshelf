@@ -8,20 +8,37 @@ import { GoalProgress } from '../components/goal/GoalProgress'
 import { GoalForm } from '../components/goal/GoalForm'
 import { ShelfEmpty } from '../components/shelf/ShelfEmpty'
 import { ErrorMessage, Loading } from '../components/ui/QueryStatus'
+import { PageTitle } from '../components/ui/PageTitle'
 
 export function ShelfPage() {
   const [status, setStatus] = useState<ShelfStatus>('want')
   const shelf = useShelf()
 
+  const intro = (
+    <header className="page-intro">
+      <PageTitle title="Моя полиця" />
+      <h1>Моя полиця</h1>
+      <p>Ваші книжки, розкладені за статусами, і ціль на рік.</p>
+    </header>
+  )
+
   if (shelf.isPending) {
-    return <Loading text="Завантажуємо полицю…" />
+    return (
+      <section>
+        {intro}
+        <Loading text="Завантажуємо полицю…" />
+      </section>
+    )
   }
   if (shelf.isError) {
     return (
-      <ErrorMessage
-        text="Не вдалося завантажити полицю."
-        onRetry={() => shelf.refetch()}
-      />
+      <section>
+        {intro}
+        <ErrorMessage
+          text="Не вдалося завантажити полицю."
+          onRetry={() => shelf.refetch()}
+        />
+      </section>
     )
   }
 
@@ -34,10 +51,7 @@ export function ShelfPage() {
 
   return (
     <section>
-      <header className="page-intro">
-        <h1>Моя полиця</h1>
-        <p>Ваші книжки, розкладені за статусами, і ціль на рік.</p>
-      </header>
+      {intro}
       <section className="card goal-card" aria-label="Ціль на рік">
         <GoalProgress />
         <GoalForm />
